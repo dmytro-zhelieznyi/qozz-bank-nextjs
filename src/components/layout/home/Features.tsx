@@ -22,7 +22,6 @@ export default function Features() {
                             initial={{ y: 100, opacity: 0 }}
                             whileInView={{ y: 0, opacity: 1 }}
                             viewport={{ once: true }}
-                            // Основная анимация появления
                             transition={{
                                 type: "spring",
                                 stiffness: 250,
@@ -35,7 +34,7 @@ export default function Features() {
                             whileHover={{
                                 y: -4,
                                 borderColor: "rgba(255, 255, 255, 0.15)",
-                                transition: { duration: 0.3, delay: 0 }
+                                transition: { duration: 0.25, delay: 0 }
                             }}
 
                             className="rounded-2xl p-6 bg-white/3 border border-white/6 cursor-default"

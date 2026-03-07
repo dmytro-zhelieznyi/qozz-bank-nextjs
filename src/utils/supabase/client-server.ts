@@ -1,7 +1,7 @@
 import { createServerClient } from '@supabase/ssr'
 import { cookies } from 'next/headers'
 
-export const createServerSupabase = async () => {
+export const createClientServerSupabase = async () => {
     const cookieStore = await cookies()
 
     return createServerClient(
@@ -15,7 +15,7 @@ export const createServerSupabase = async () => {
                         cookiesToSet.forEach(({ name, value, options }) =>
                             cookieStore.set(name, value, options)
                         )
-                    } catch { /* Игнорируем в Server Components */ }
+                    } catch { }
                 },
             },
         }

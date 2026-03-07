@@ -56,11 +56,11 @@ export default function Footer() {
 
                 <p className="py-4 text-center text-sm text-gray-400">
                     © {new Date().getFullYear()} {' '}
-                    <a href="https://prebuiltui.com/tailwind-templates?ref=pixel-forge" target='_blank'>
-                        PrebuiltUI
+                    <a href="#" target='_blank'>
+                        Qozz.io
                     </a> • Distributed by {' '}
-                    <a href="https://themewagon.com" target='_blank'>
-                        ThemeWagon
+                    <a href="#">
+                        Qozz
                     </a>
                     . All rights reserved.
                 </p>

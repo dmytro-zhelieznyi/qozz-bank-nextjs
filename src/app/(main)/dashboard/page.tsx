@@ -1,5 +1,5 @@
 import { Suspense } from 'react'
-import { getMe } from '@/lib/get-me' // Импортируем наш новый хелпер
+import { getMe } from '@/lib/get-me'
 import DashboardContent from "./dashboard-content";
 
 async function DynamicUserData() {
@@ -23,15 +23,14 @@ export default function DashboardPage() {
                     <DynamicUserData />
                 </Suspense>
 
-                {/* Статическая карточка */}
-                <div className="mt-8 p-8 rounded-3xl bg-gradient-to-br from-indigo-600/20 to-purple-600/20 border border-white/10">
+                <div className="mt-8 p-8 rounded-3xl bg-linear-to-br from-indigo-600/20 to-purple-600/20 border border-white/10">
                     <div className="max-w-md">
                         <h2 className="text-2xl font-bold text-white mb-4">Ready to start something new?</h2>
                         <p className="text-gray-300 mb-6">
                             Your dashboard is currently in setup mode. Start by creating your first project or exploring the tools.
                         </p>
                         <button className="px-6 py-3 bg-white text-black rounded-xl font-semibold hover:bg-gray-200 transition">
-                            Get Started
+                            Get started
                         </button>
                     </div>
                 </div>

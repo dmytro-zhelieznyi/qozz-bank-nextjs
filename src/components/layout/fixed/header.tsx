@@ -71,7 +71,7 @@ export default function HeaderClient({ user }: { user: User | null }) {
                     ) : (
                         <Link href="/login">
                             <PrimaryButton className='max-sm:text-xs hidden sm:inline-block shadow-lg shadow-indigo-500/20'>
-                                Log in
+                                Get started
                             </PrimaryButton>
                         </Link>
                     )}

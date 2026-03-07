@@ -1,5 +1,5 @@
 import {NextResponse} from 'next/server'
-import {createServerSupabase} from '@/utils/supabase/server'
+import {createClientServerSupabase} from '@/utils/supabase/client-server'
 
 export async function POST(request: Request) {
     const forwardedHost = request.headers.get('x-forwarded-host')
@@ -9,7 +9,7 @@ export async function POST(request: Request) {
         ? `${protocol}://${forwardedHost}`
         : new URL(request.url).origin
 
-    const supabase = await createServerSupabase()
+    const supabase = await createClientServerSupabase()
 
     const {data: {session}} = await supabase.auth.getSession()
 

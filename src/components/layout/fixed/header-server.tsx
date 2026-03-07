@@ -1,8 +1,8 @@
-import {createServerSupabase} from '@/utils/supabase/server'
+import {createClientServerSupabase} from '@/utils/supabase/client-server'
 import HeaderClient from './header'
 
 export default async function Header() {
-    const supabase = await createServerSupabase()
+    const supabase = await createClientServerSupabase()
 
     const {data: {user}} = await supabase.auth.getUser()
 

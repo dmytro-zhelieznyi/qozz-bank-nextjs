@@ -1,9 +1,9 @@
 import { NextResponse } from 'next/server'
-import { createServerSupabase } from '@/utils/supabase/server' // Твоя новая утилита
+import { createClientServerSupabase } from '@/utils/supabase/client-server'
 import { userService } from '@/api/user.service'
 
 export async function GET(request: Request) {
-    const { searchParams } = new URL(request.url)
+    const { searchParams, origin } = new URL(request.url)
     const code = searchParams.get('code')
     const next = searchParams.get('next') ?? '/dashboard'
 
@@ -12,19 +12,21 @@ export async function GET(request: Request) {
 
     const publicOrigin = forwardedHost
         ? `${protocol}://${forwardedHost}`
-        : new URL(request.url).origin
+        : origin
+
+    const safeNext = next.startsWith('/') ? next : '/dashboard'
 
     if (!code) {
-        return NextResponse.redirect(`${publicOrigin}/auth/auth-error`)
+        return NextResponse.redirect(new URL('/auth/auth-error', publicOrigin))
     }
 
-    const supabase = await createServerSupabase()
+    const supabase = await createClientServerSupabase()
 
     const { data, error } = await supabase.auth.exchangeCodeForSession(code)
 
     if (error || !data.user) {
         console.error('Auth exchange error:', error?.message)
-        return NextResponse.redirect(`${publicOrigin}/auth/auth-error`)
+        return NextResponse.redirect(new URL('/auth/auth-error', publicOrigin))
     }
 
     const { user } = data
@@ -33,14 +35,14 @@ export async function GET(request: Request) {
         await userService.createUser({
             authId: user.id,
             email: user.email ?? '',
-            firstName: user.user_metadata?.name?.trim().split(/\s+/)[0] || 'User',
-            lastName: user.user_metadata?.name?.trim().split(/\s+/).slice(1).join(' ') || '',
+            firstName: user.user_metadata?.full_name?.trim().split(/\s+/)[0] ||
+                user.user_metadata?.name?.trim().split(/\s+/)[0] || 'User',
+            lastName: user.user_metadata?.full_name?.trim().split(/\s+/).slice(1).join(' ') ||
+                user.user_metadata?.name?.trim().split(/\s+/).slice(1).join(' ') || '',
         })
-    } catch (apiErr) {
-        console.error('[AUTH_CALLBACK] Failed to sync user with backend:', apiErr)
-        return NextResponse.redirect(`${publicOrigin}/`)
+    } catch (apiErr: any) {
+        console.warn('[AUTH_CALLBACK] Sync warning (user might already exist):', apiErr.message)
     }
 
-    // 4. Редирект на дашборд
-    return NextResponse.redirect(`${publicOrigin}${next}`)
+    return NextResponse.redirect(new URL(safeNext, publicOrigin))
 }

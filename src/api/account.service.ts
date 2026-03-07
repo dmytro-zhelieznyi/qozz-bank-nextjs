@@ -1,4 +1,4 @@
-import {apiFetch} from './client';
+import {apiFetch} from "@/api/fetch";
 
 export interface AccountResponse {
     iban: string;
@@ -14,38 +14,42 @@ export interface AccountResponse {
 export interface TransferRequest {
     fromIban: string;
     toIban: string;
-    amount: number;        // decimal
+    amount: number;
     description?: string;
 }
 
 export interface TransferResponse {
-    operationId: string;   // UUID
-    status: string;        // e.g. "PENDING"
-    createdAt: string;     // ISO Date
+    operationId: string;
+    status: string;
+    createdAt: string;
 }
 
 export const accountService = {
-    getAccountsByAuthId: (authId: string): Promise<AccountResponse[]> =>
-        apiFetch(`/api/v1/accounts/user/${authId}`, {
-            // next: {revalidate: 60}
-        }),
+    getAccountsByAuthId: async (authId: string): Promise<AccountResponse[]> => {
+        return apiFetch<AccountResponse[]>(`/api/v1/accounts/user/${authId}`, {
+            cache: 'no-store',
+        });
+    },
 
-    getAccountByIban: (iban: string): Promise<AccountResponse> =>
-        apiFetch(`/api/v1/accounts/${iban}`, {
+    getAccountByIban: async (iban: string): Promise<AccountResponse> => {
+        return apiFetch<AccountResponse>(`/api/v1/accounts/${iban}`, {
             cache: 'no-store'
-        }),
+        });
+    },
 
-    createAccount: (data: { authId: string; accountType: string; currency: string }): Promise<AccountResponse> =>
-        apiFetch(`/api/v1/accounts`, {
+    createAccount: async (data: { authId: string; accountType: string; currency: string }): Promise<AccountResponse> => {
+        return apiFetch<AccountResponse>(`/api/v1/accounts`, {
+            cache: 'no-store',
             method: 'POST',
             body: JSON.stringify(data),
-        }),
+        });
+    },
 
     createTransfer: async (transferData: TransferRequest): Promise<TransferResponse> => {
-        return apiFetch(`/api/v1/transfers`, {
+        return apiFetch<TransferResponse>(`/api/v1/transfers`, {
+            cache: 'no-store',
             method: 'POST',
             headers: {
-                // Дополнительные заголовки прокидываем сюда
                 'Idempotency-Key': crypto.randomUUID(),
                 'X-Correlation-ID': crypto.randomUUID()
             },
