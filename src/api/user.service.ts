@@ -1,18 +1,9 @@
 import {apiFetch} from "@/api/fetch";
-
-export interface UserResponse {
-    authId: string;
-    firstName: string;
-    lastName: string;
-    email: string;
-    status: 'Active' | 'Inactive' | 'Blocked' | 'Pending verification' | 'Suspended' | 'Closed' | 'Locked';
-    createdAt: string;
-    updatedAt: string;
-}
+import {UserResponse} from "@/interfaces/user";
 
 export const userService = {
-    getByAuthId: async (authId: string): Promise<UserResponse> => {
-        return apiFetch<UserResponse>(`/api/v1/users/${authId}`, {
+    getUser: async (): Promise<UserResponse> => {
+        return apiFetch<UserResponse>(`/api/v1/users/me`, {
             cache: 'no-store',
             // next: {
             //     revalidate: 60,

@@ -2,7 +2,7 @@ import {NextResponse, type NextRequest} from 'next/server'
 import {updateSession} from '@/utils/supabase/middleware'
 
 const PUBLIC_ROUTES = ['/', '/login', '/auth/callback', '/auth/signout']
-const SESSION_TIMEOUT = 5 * 60 * 1000 // 5 минут
+const SESSION_TIMEOUT = 45 * 60 * 1000 // 5 минут
 
 export async function middleware(request: NextRequest) {
     const {supabase, response} = await updateSession(request)

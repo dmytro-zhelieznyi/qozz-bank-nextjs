@@ -3,8 +3,8 @@ import { getMe } from '@/lib/get-me'
 import DashboardContent from "./dashboard-content";
 
 async function DynamicUserData() {
-    const dbUser = await getMe()
-    return <DashboardContent name={dbUser.firstName} onlyStats={true} />
+    const user = await getMe()
+    return <DashboardContent name={user.user.firstName} onlyStats={true} />
 }
 
 export default function DashboardPage() {

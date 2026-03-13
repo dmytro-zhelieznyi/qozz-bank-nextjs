@@ -3,14 +3,14 @@ import {getMe} from "@/lib/get-me";
 import {accountService} from "@/api/account.service";
 
 export default async function AccountsPage() {
-    const dbUser = await getMe();
-    const dbAccounts = await accountService.getAccountsByAuthId(dbUser.authId);
+    const user = await getMe();
+    const accounts = await accountService.getAccounts();
 
     return (
         <div className="pb-12 px-4">
             <AccountsContent
-                user={dbUser}
-                accounts={dbAccounts}
+                user={user.user}
+                accounts={accounts.accounts}
             />
         </div>
     )

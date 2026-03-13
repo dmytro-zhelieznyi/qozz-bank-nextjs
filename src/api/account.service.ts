@@ -1,32 +1,10 @@
 import {apiFetch} from "@/api/fetch";
-
-export interface AccountResponse {
-    iban: string;
-    currency: string;
-    balance: number;
-    availableBalance: number;
-    accountType: 'Checking' | 'Savings' | 'Deposit' | 'Credit' | 'Investment' | 'Loan';
-    status: 'Active' | 'Inactive' | 'Frozen' | 'Closed';
-    createdAt: string;
-    updatedAt: string;
-}
-
-export interface TransferRequest {
-    fromIban: string;
-    toIban: string;
-    amount: number;
-    description?: string;
-}
-
-export interface TransferResponse {
-    operationId: string;
-    status: string;
-    createdAt: string;
-}
+import {AccountResponse, AccountsResponse} from "@/interfaces/account";
+import {AccountsTransactionRequest, TransactionsResponse} from "@/interfaces/transaction";
 
 export const accountService = {
-    getAccountsByAuthId: async (authId: string): Promise<AccountResponse[]> => {
-        return apiFetch<AccountResponse[]>(`/api/v1/accounts/user/${authId}`, {
+    getAccounts: async (): Promise<AccountsResponse> => {
+        return apiFetch<AccountsResponse>(`/api/v1/accounts`, {
             cache: 'no-store',
         });
     },
@@ -37,7 +15,7 @@ export const accountService = {
         });
     },
 
-    createAccount: async (data: { authId: string; accountType: string; currency: string }): Promise<AccountResponse> => {
+    createAccount: async (data: { accountType: string; currency: string }): Promise<AccountResponse> => {
         return apiFetch<AccountResponse>(`/api/v1/accounts`, {
             cache: 'no-store',
             method: 'POST',
@@ -45,8 +23,8 @@ export const accountService = {
         });
     },
 
-    createTransfer: async (transferData: TransferRequest): Promise<TransferResponse> => {
-        return apiFetch<TransferResponse>(`/api/v1/transfers`, {
+    createTransaction: async (transferData: AccountsTransactionRequest): Promise<TransactionsResponse> => {
+        return apiFetch<TransactionsResponse>(`/api/v1/transactions`, {
             cache: 'no-store',
             method: 'POST',
             headers: {
@@ -55,5 +33,12 @@ export const accountService = {
             },
             body: JSON.stringify(transferData),
         });
-    }
+    },
+
+    getTransactions: async (iban: string): Promise<TransactionsResponse> => {
+        return apiFetch<TransactionsResponse>(`/api/v1/accounts/${iban}/transactions`, {
+            cache: 'no-store',
+        });
+    },
+
 };

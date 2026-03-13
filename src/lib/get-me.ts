@@ -11,7 +11,7 @@ export async function getMe() {
             redirect('/login');
         }
 
-        const businessUser = await userService.getByAuthId(user.id);
+        const businessUser = await userService.getUser();
 
         if (!businessUser) {
             redirect('/login');

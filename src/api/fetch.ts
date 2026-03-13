@@ -12,6 +12,7 @@ export async function apiFetch<T>(endpoint: string, options: RequestInit = {}): 
 
     const headers: Record<string, string> = {
         'Content-Type': 'application/json',
+        'X-Correlation-ID': crypto.randomUUID(),
         ...(token ? { 'Authorization': `Bearer ${token}` } : {}),
         ...((options.headers as Record<string, string>) || {}),
     };
